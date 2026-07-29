@@ -13,10 +13,12 @@ timestamp = now.strftime("%m/%d/%Y %H:%M:%S\n")
 
 try:
     # diary.txt does not exist. Creating file and given prompt to enter a few words.
-    file = open('diary.txt', 'wt')    
-    text = input("Here's your chance to write a novel: ")
-    file.write(timestamp)
-    file.write(text)
+    #file = open('diary.txt', 'wt')
+    
+    text = input("Here's your chance to write a novel:\n")
+    with open('diary.txt', 'a') as file:
+        file.write(timestamp)
+        file.write(f"{text}\n")               
     file.close()
 except IOError as e:
     print("I/O error occurred: ", strerror(e.errno))
@@ -26,7 +28,8 @@ try:
     file = open('diary.txt', 'rt')
     content = file.read()
     print(content)
+    file.close()
 except IOError as e:
     print("I/O error occurred: ", strerror(e.errno))
 
-# challenge is to add to txt file and provide an output of all entries
+# can create a text file that collects the latest input and their timestamps
